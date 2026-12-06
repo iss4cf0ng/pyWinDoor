@@ -2,9 +2,9 @@ namespace pyWinSrv
 {
     public partial class frmMain : Form
     {
-        public clsSqlite m_sqlConn;
+        public clsSqlite? m_sqlConn;
         private Dictionary<string, clsListener> m_dicListener = new Dictionary<string, clsListener>();
-        private clsTcpListener m_UserListener;
+        private clsTlsListener? m_tlsUserListener { get; set; }
 
         public frmMain()
         {
@@ -50,6 +50,9 @@ namespace pyWinSrv
 
         void fnLoadListener()
         {
+            if (m_sqlConn == null)
+                throw new Exception("SQLite object (m_sqlConn) is null.");
+
             listView1.Items.Clear();
             var lsListener = m_sqlConn.fnlsGetAllListener();
             foreach (var l in lsListener)
@@ -65,6 +68,9 @@ namespace pyWinSrv
 
         void fnStartListener()
         {
+            if (m_sqlConn == null)
+                throw new Exception("SQLite object (m_sqlConn) is null.");
+
             //Load listener into dictionary.
             m_dicListener.Clear();
             var lsListener = m_sqlConn.fnlsGetAllListener();
@@ -74,6 +80,9 @@ namespace pyWinSrv
                 {
                     case SrvProtocol.TCP:
                         m_dicListener[l.szName] = new clsTcpListener(l.szName, l.nPort);
+                        break;
+                    case SrvProtocol.TLS:
+                        m_dicListener[l.szName] = new clsTlsListener(l.szName, l.nPort);
                         break;
                     case SrvProtocol.DNS:
                         m_dicListener[l.szName] = new clsUdpListener(l.szName, l.nPort);
@@ -92,7 +101,10 @@ namespace pyWinSrv
 
                 Invoke(new Action(() =>
                 {
-                    ListViewItem item = listView1.FindItemWithText(szName);
+                    ListViewItem? item = listView1.FindItemWithText(szName);
+                    if (item == null)
+                        return;
+
                     item.SubItems[3].Text = "Listening";
 
                     fnWriteLogInfo($"Start listener: {szName}");
@@ -108,7 +120,10 @@ namespace pyWinSrv
 
                 Invoke(new Action(() =>
                 {
-                    ListViewItem item = listView1.FindItemWithText(szName);
+                    ListViewItem? item = listView1.FindItemWithText(szName);
+                    if (item == null)
+                        return;
+
                     item.SubItems[3].Text = "Stand by";
 
                     fnWriteLogInfo($"Stop listener: {szName}");

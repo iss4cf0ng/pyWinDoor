@@ -32,6 +32,7 @@
             statusStrip1 = new StatusStrip();
             toolStripStatusLabel1 = new ToolStripStatusLabel();
             toolStrip1 = new ToolStrip();
+            toolStripButton1 = new ToolStripButton();
             richTextBox1 = new RichTextBox();
             groupBox1 = new GroupBox();
             button3 = new Button();
@@ -57,7 +58,6 @@
             tabPage1 = new TabPage();
             tabPage2 = new TabPage();
             tabPage3 = new TabPage();
-            toolStripButton1 = new ToolStripButton();
             statusStrip1.SuspendLayout();
             toolStrip1.SuspendLayout();
             groupBox1.SuspendLayout();
@@ -71,28 +71,40 @@
             // statusStrip1
             // 
             statusStrip1.Font = new Font("Microsoft JhengHei UI", 11.25F);
+            statusStrip1.ImageScalingSize = new Size(20, 20);
             statusStrip1.Items.AddRange(new ToolStripItem[] { toolStripStatusLabel1 });
-            statusStrip1.Location = new Point(0, 584);
+            statusStrip1.Location = new Point(0, 551);
             statusStrip1.Name = "statusStrip1";
-            statusStrip1.Size = new Size(897, 24);
+            statusStrip1.Size = new Size(897, 30);
             statusStrip1.TabIndex = 1;
             statusStrip1.Text = "statusStrip1";
             // 
             // toolStripStatusLabel1
             // 
             toolStripStatusLabel1.Name = "toolStripStatusLabel1";
-            toolStripStatusLabel1.Size = new Size(158, 19);
+            toolStripStatusLabel1.Size = new Size(203, 24);
             toolStripStatusLabel1.Text = "toolStripStatusLabel1";
             // 
             // toolStrip1
             // 
             toolStrip1.Font = new Font("Microsoft JhengHei UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 136);
+            toolStrip1.ImageScalingSize = new Size(20, 20);
             toolStrip1.Items.AddRange(new ToolStripItem[] { toolStripButton1 });
             toolStrip1.Location = new Point(0, 0);
             toolStrip1.Name = "toolStrip1";
-            toolStrip1.Size = new Size(897, 26);
+            toolStrip1.Size = new Size(897, 31);
             toolStrip1.TabIndex = 3;
             toolStrip1.Text = "toolStrip1";
+            // 
+            // toolStripButton1
+            // 
+            toolStripButton1.DisplayStyle = ToolStripItemDisplayStyle.Text;
+            toolStripButton1.Image = (Image)resources.GetObject("toolStripButton1.Image");
+            toolStripButton1.ImageTransparentColor = Color.Magenta;
+            toolStripButton1.Name = "toolStripButton1";
+            toolStripButton1.Size = new Size(86, 28);
+            toolStripButton1.Text = "Listener";
+            toolStripButton1.Click += toolStripButton1_Click;
             // 
             // richTextBox1
             // 
@@ -101,7 +113,7 @@
             richTextBox1.ForeColor = Color.Lime;
             richTextBox1.Location = new Point(3, 3);
             richTextBox1.Name = "richTextBox1";
-            richTextBox1.Size = new Size(855, 305);
+            richTextBox1.Size = new Size(855, 273);
             richTextBox1.TabIndex = 4;
             richTextBox1.Text = "";
             richTextBox1.TextChanged += richTextBox1_TextChanged;
@@ -204,7 +216,7 @@
             // 
             textBox2.Location = new Point(18, 26);
             textBox2.Name = "textBox2";
-            textBox2.Size = new Size(226, 27);
+            textBox2.Size = new Size(226, 31);
             textBox2.TabIndex = 1;
             // 
             // groupBox3
@@ -232,7 +244,7 @@
             // 
             textBox1.Location = new Point(18, 26);
             textBox1.Name = "textBox1";
-            textBox1.Size = new Size(226, 27);
+            textBox1.Size = new Size(226, 31);
             textBox1.TabIndex = 0;
             // 
             // groupBox4
@@ -298,7 +310,7 @@
             tabControl1.Location = new Point(12, 238);
             tabControl1.Name = "tabControl1";
             tabControl1.SelectedIndex = 0;
-            tabControl1.Size = new Size(869, 343);
+            tabControl1.Size = new Size(869, 316);
             tabControl1.TabIndex = 9;
             // 
             // tabPage1
@@ -307,7 +319,7 @@
             tabPage1.Location = new Point(4, 4);
             tabPage1.Name = "tabPage1";
             tabPage1.Padding = new Padding(3);
-            tabPage1.Size = new Size(861, 311);
+            tabPage1.Size = new Size(861, 279);
             tabPage1.TabIndex = 0;
             tabPage1.Text = "Logs";
             tabPage1.UseVisualStyleBackColor = true;
@@ -317,7 +329,7 @@
             tabPage2.Location = new Point(4, 4);
             tabPage2.Name = "tabPage2";
             tabPage2.Padding = new Padding(3);
-            tabPage2.Size = new Size(861, 311);
+            tabPage2.Size = new Size(861, 228);
             tabPage2.TabIndex = 1;
             tabPage2.Text = "User";
             tabPage2.UseVisualStyleBackColor = true;
@@ -326,26 +338,16 @@
             // 
             tabPage3.Location = new Point(4, 4);
             tabPage3.Name = "tabPage3";
-            tabPage3.Size = new Size(861, 311);
+            tabPage3.Size = new Size(861, 228);
             tabPage3.TabIndex = 2;
             tabPage3.Text = "Victim";
             tabPage3.UseVisualStyleBackColor = true;
             // 
-            // toolStripButton1
-            // 
-            toolStripButton1.DisplayStyle = ToolStripItemDisplayStyle.Text;
-            toolStripButton1.Image = (Image)resources.GetObject("toolStripButton1.Image");
-            toolStripButton1.ImageTransparentColor = Color.Magenta;
-            toolStripButton1.Name = "toolStripButton1";
-            toolStripButton1.Size = new Size(68, 23);
-            toolStripButton1.Text = "Listener";
-            toolStripButton1.Click += toolStripButton1_Click;
-            // 
             // frmMain
             // 
-            AutoScaleDimensions = new SizeF(9F, 19F);
+            AutoScaleDimensions = new SizeF(11F, 24F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(897, 608);
+            ClientSize = new Size(897, 581);
             Controls.Add(tabControl1);
             Controls.Add(groupBox4);
             Controls.Add(groupBox3);

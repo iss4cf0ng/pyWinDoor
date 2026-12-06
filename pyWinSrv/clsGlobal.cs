@@ -9,6 +9,7 @@ namespace pyWinSrv
     public enum SrvProtocol
     {
         TCP,
+        TLS,
         DNS,
         HTTP,
         SMB,

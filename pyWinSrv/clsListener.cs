@@ -6,26 +6,27 @@ using System.Threading.Tasks;
 
 namespace pyWinSrv
 {
-    internal class clsListener
+    internal sealed class clsUserConnectedEventArgs : EventArgs
     {
-        public string m_szName { get; set; }
-        public int m_nPort { get; set; }
+        public string ListenerName { get; init; } = string.Empty;
+        public string RemoteEndPoint { get; init; } = string.Empty;
+    }
+
+    internal sealed class clsListenerErrorEventArgs : EventArgs
+    {
+        public string ListenerName { get; init; } = string.Empty;
+        public Exception Exception { get; init; } = default!;
+    }
+
+    internal abstract class clsListener
+    {
+        public string m_szName { get; init; } = string.Empty;
+        public int m_nPort { get; init; }
         public SrvProtocol m_srvProtocol { get; set; }
-        public string m_szDescription { get; set; }
+        public string m_szDescription { get; init; } = string.Empty;
 
-        public clsListener()
-        {
+        public abstract void fnStart();
 
-        }
-
-        public virtual void fnStart()
-        {
-
-        }
-
-        public virtual void fnStop()
-        {
-
-        }
+        public abstract void fnStop();
     }
 }
