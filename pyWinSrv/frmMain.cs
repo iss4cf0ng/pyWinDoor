@@ -82,7 +82,7 @@ namespace pyWinSrv
                         m_dicListener[l.szName] = new clsTcpListener(l.szName, l.nPort);
                         break;
                     case SrvProtocol.TLS:
-                        m_dicListener[l.szName] = new clsTlsListener(l.szName, l.nPort);
+                        m_dicListener[l.szName] = new clsTlsListener(l.szName, l.nPort, "", "", "");
                         break;
                     case SrvProtocol.DNS:
                         m_dicListener[l.szName] = new clsUdpListener(l.szName, l.nPort);
