@@ -44,7 +44,8 @@ namespace pyWinSrv
                 m_serverCertificate = new X509Certificate2(
                     m_szCertPath,
                     m_szCertPassword,
-                    X509KeyStorageFlags.EphemeralKeySet);
+                    X509KeyStorageFlags.EphemeralKeySet
+                );
 
                 m_cts?.Dispose();
                 m_cts = new CancellationTokenSource();
