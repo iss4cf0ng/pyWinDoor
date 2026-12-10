@@ -25,8 +25,21 @@ namespace pyWinSrv
         public SrvProtocol m_srvProtocol { get; set; }
         public string m_szDescription { get; init; } = string.Empty;
 
+        public event EventHandler<clsUserConnectedEventArgs>? UserConnected;
+        public event EventHandler<clsListenerErrorEventArgs>? ListenerError;
+
         public abstract void fnStart();
 
         public abstract void fnStop();
+
+        protected virtual void OnUserConnected(string szRemoteEndPoint)
+        {
+
+        }
+
+        protected virtual void OnListenerError(Exception ex)
+        {
+
+        }
     }
 }
