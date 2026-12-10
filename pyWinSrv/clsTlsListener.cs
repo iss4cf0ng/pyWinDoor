@@ -112,7 +112,29 @@ namespace pyWinSrv
             {
                 await sslStream.AuthenticateAsServerAsync(serverOptions, ct);
 
+                string szEndPoint = tcpClient.Client.RemoteEndPoint?.ToString() ?? string.Empty;
+                OnUserConnected(szEndPoint);
 
+                var streamBuffer = new clsProtocolStreamBuffer();
+                byte[] abReadBuffer = new byte[4096];
+
+                while (!ct.IsCancellationRequested)
+                {
+                    int nReadBytes = await sslStream.ReadAsync(abReadBuffer.AsMemory(0, abReadBuffer.Length), ct);
+                    if (nReadBytes == 0)
+                    {
+                        // normal offline
+
+                        break;
+                    }
+
+                    streamBuffer.Append(abReadBuffer.AsSpan(0, nReadBytes));
+
+                    while (streamBuffer.TryDequeuePacket(out clsEZProtocol? packet) && packet != null)
+                    {
+                        await fnProcessCommandAsync(sslStream, packet, ct);
+                    }
+                }
             }
             catch (OperationCanceledException)
             {
@@ -120,6 +142,43 @@ namespace pyWinSrv
             catch (Exception ex)
             {
                 
+            }
+        }
+
+        private async Task fnProcessCommandAsync(SslStream sslstream, clsEZProtocol packet, CancellationToken ct)
+        {
+            switch (packet.Command)
+            {
+                case 0x00:
+                    // connection
+                    switch (packet.Parameter)
+                    {
+                        case 0x00:
+                            // todo: off-line
+                            break;
+                        case 0x01:
+                            // todo: heartbleed
+                            break;
+                    }
+
+                    break;
+                case 0x01:
+                    // RSA+AES key-exchange handler. This feature is not required for TLS listener
+                    break;
+                case 0x02:
+                    // command
+
+                    switch (packet.Parameter)
+                    {
+                        case 0x00:
+                            // command handler
+
+                            break;
+                    }
+
+                    break;
+                default:
+                    return;
             }
         }
     }
