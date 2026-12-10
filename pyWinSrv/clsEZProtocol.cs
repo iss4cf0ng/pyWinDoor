@@ -54,7 +54,7 @@ namespace pyWinSrv
         }
 
         /// <summary>
-        /// 
+        /// Parse buffer into clsEZProtocol object
         /// </summary>
         /// <param name="buffer"></param>
         /// <param name="packet"></param>
