@@ -18,6 +18,15 @@ namespace pyWinSrv
         public Exception Exception { get; init; } = default!;
     }
 
+    internal sealed class clsCommandReceivedEventArgs : EventArgs
+    {
+        public string ListenerName { get; init; } = string.Empty;
+        public string RemoteEndPoint { get; init; } = string.Empty;
+        public byte Command { get; init; }
+        public byte Parameter { get; init; }
+        public List<string> Commands = new();
+    }
+
     internal abstract class clsListener
     {
         public string m_szName { get; init; } = string.Empty;
@@ -27,6 +36,7 @@ namespace pyWinSrv
 
         public event EventHandler<clsUserConnectedEventArgs>? UserConnected;
         public event EventHandler<clsListenerErrorEventArgs>? ListenerError;
+        public event EventHandler<clsCommandReceivedEventArgs>? ReceivedCommand;
 
         public abstract void fnStart();
 
@@ -34,7 +44,11 @@ namespace pyWinSrv
 
         protected virtual void OnUserConnected(string szRemoteEndPoint)
         {
-
+            UserConnected?.Invoke(this, new clsUserConnectedEventArgs
+            {
+                ListenerName = m_szName,
+                RemoteEndPoint = szRemoteEndPoint,
+            });
         }
 
         protected virtual void OnListenerError(Exception ex)
