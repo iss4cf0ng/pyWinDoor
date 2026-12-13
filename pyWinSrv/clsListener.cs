@@ -12,6 +12,12 @@ namespace pyWinSrv
         public string RemoteEndPoint { get; init; } = string.Empty;
     }
 
+    internal sealed class clsUserDisconnectedEventArgs : EventArgs
+    {
+        public string ListenerName { get; init; } = string.Empty;
+        public string RemoteEndPoint { get; init;  } = string.Empty;
+    }
+
     internal sealed class clsListenerErrorEventArgs : EventArgs
     {
         public string ListenerName { get; init; } = string.Empty;
@@ -34,9 +40,10 @@ namespace pyWinSrv
         public SrvProtocol m_srvProtocol { get; set; }
         public string m_szDescription { get; init; } = string.Empty;
 
-        public event EventHandler<clsUserConnectedEventArgs>? UserConnected;
-        public event EventHandler<clsListenerErrorEventArgs>? ListenerError;
-        public event EventHandler<clsCommandReceivedEventArgs>? ReceivedCommand;
+        public event EventHandler<clsUserConnectedEventArgs>? UserConnected;        // User connected event
+        public event EventHandler<clsUserDisconnectedEventArgs>? UserDisconnected;  // User disconnected event
+        public event EventHandler<clsListenerErrorEventArgs>? ListenerError;        // Connection error event
+        public event EventHandler<clsCommandReceivedEventArgs>? ReceivedCommand;    // C2 command event
 
         public abstract void fnStart();
 
@@ -51,7 +58,21 @@ namespace pyWinSrv
             });
         }
 
+        protected virtual void OnUserDisconnected(string szRemoteEndPoint)
+        {
+            UserDisconnected?.Invoke(this, new clsUserDisconnectedEventArgs
+            {
+                ListenerName = m_szName,
+                RemoteEndPoint = szRemoteEndPoint,
+            });
+        }
+
         protected virtual void OnListenerError(Exception ex)
+        {
+
+        }
+
+        protected virtual void OnReceivedCommand(string szRemoteEndPoint, byte command, byte parameter, List<string> lsCmd)
         {
 
         }
