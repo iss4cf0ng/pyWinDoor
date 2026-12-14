@@ -44,6 +44,7 @@ namespace pyWinSrv
 
             try
             {
+                //todo: TCP handler
                 Socket sktClnt = tcpListener.EndAcceptSocket(ar);
             }
             catch (Exception ex)
