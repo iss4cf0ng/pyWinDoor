@@ -8,7 +8,7 @@ namespace pyWinSrv
 {
     internal sealed class clsEZProtocol
     {
-        public const int HEADER_SIZE = 6; // Command (1) + Parameter (1) + DataLength (4)
+        public const int HEADER_SIZE = 6; // 6 bytes, Command (1) + Parameter (1) + DataLength (4)
         public const int MAX_PAYLOAD_SIZE = 10 * 1024 * 1024; // Maximum; 10 MB
 
         public byte Command { get; }
