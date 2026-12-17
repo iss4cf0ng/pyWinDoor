@@ -50,6 +50,7 @@ namespace pyWinSrv
             buffer[1] = Parameter;
             BitConverter.GetBytes(DataLength).CopyTo(buffer, 2); // Little-endian and BinaryReader.ReadInt32 are matched
             Payload.CopyTo(buffer, HEADER_SIZE);
+
             return buffer;
         }
 
@@ -86,6 +87,7 @@ namespace pyWinSrv
 
             packet = new clsEZProtocol(command, parameter, payload);
             consumedBytes = totalPacketSize;
+
             return true;
         }
     }
