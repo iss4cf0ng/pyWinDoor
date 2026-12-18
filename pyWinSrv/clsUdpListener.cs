@@ -46,6 +46,10 @@ namespace pyWinSrv
             m_IsListening = false;
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="ar"></param>
         public void fnDnsBeginReceiveCallback(IAsyncResult ar)
         {
             UdpClient udpClient = (UdpClient)ar.AsyncState;

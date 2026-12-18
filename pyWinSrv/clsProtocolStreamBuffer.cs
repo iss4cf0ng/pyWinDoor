@@ -11,6 +11,10 @@ namespace pyWinSrv
         private byte[] _buffer = new byte[8192];
         private int _count = 0;
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="incoming"></param>
         public void Append(ReadOnlySpan<byte> incoming)
         {
             if (incoming.IsEmpty)
@@ -27,6 +31,11 @@ namespace pyWinSrv
             _count += incoming.Length;
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="packet"></param>
+        /// <returns></returns>
         public bool TryDequeuePacket(out clsEZProtocol? packet)
         {
             if (!clsEZProtocol.TryParse(_buffer.AsSpan(0, _count), out packet, out int consumed))
@@ -37,7 +46,9 @@ namespace pyWinSrv
             {
                 Buffer.BlockCopy(_buffer, consumed, _buffer, 0, remaining);
             }
+
             _count = remaining;
+
             return true;
         }
     }
