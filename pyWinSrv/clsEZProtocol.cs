@@ -6,6 +6,9 @@ using System.Threading.Tasks;
 
 namespace pyWinSrv
 {
+    /// <summary>
+    /// Customized easy C2 protocol
+    /// </summary>
     internal sealed class clsEZProtocol
     {
         public const int HEADER_SIZE = 6; // 6 bytes, Command (1) + Parameter (1) + DataLength (4)
