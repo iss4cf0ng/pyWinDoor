@@ -18,21 +18,21 @@ namespace pyWinDoor
             fnSetup();
         }
 
-        //Build
+        // Build
         private void toolStripMenuItem1_Click(object sender, EventArgs e)
         {
             frmBuilder f = new frmBuilder();
 
             f.Show();
         }
-        //Setting
+        // Setting
         private void toolStripMenuItem2_Click(object sender, EventArgs e)
         {
             frmSetting f = new frmSetting();
 
             f.ShowDialog();
         }
-        //About
+        // About
         private void toolStripMenuItem3_Click(object sender, EventArgs e)
         {
             frmAbout f = new frmAbout();
@@ -40,7 +40,7 @@ namespace pyWinDoor
             f.Show();
         }
 
-        //Info
+        // Info
         private void toolStripMenuItem4_Click(object sender, EventArgs e)
         {
             foreach (ListViewItem item in listView1.SelectedItems)
@@ -48,32 +48,33 @@ namespace pyWinDoor
 
             }
         }
-        //File
+        // File
         private void toolStripMenuItem5_Click(object sender, EventArgs e)
         {
 
         }
-        //Task
+        // Task
         private void toolStripMenuItem6_Click(object sender, EventArgs e)
         {
 
         }
-        //Service
+        // Service
         private void toolStripMenuItem7_Click(object sender, EventArgs e)
         {
 
         }
-        //Shell
+        // Shell
         private void toolStripMenuItem8_Click(object sender, EventArgs e)
         {
 
         }
-        //Registry
+        // Registry
         private void toolStripMenuItem9_Click(object sender, EventArgs e)
         {
 
         }
 
+        // Connect
         private void toolStripMenuItem10_Click(object sender, EventArgs e)
         {
 
