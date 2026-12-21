@@ -11,6 +11,7 @@ namespace pyWinDoor
         void fnSetup()
         {
             clsC2User user = new clsC2User("localhost", 4444, "aa", "123456");
+
         }
 
         private void frmMain_Load(object sender, EventArgs e)
