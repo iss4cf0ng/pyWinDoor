@@ -9,7 +9,7 @@ namespace pyWinSrv
 {
     internal class clsUser
     {
-        public Socket m_sktUser;
+        public Socket m_sktUser { get; init; }
 
         public clsUser(Socket sktUser)
         {
