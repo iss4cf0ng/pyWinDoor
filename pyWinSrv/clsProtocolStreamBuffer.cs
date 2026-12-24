@@ -12,7 +12,7 @@ namespace pyWinSrv
         private int _count = 0;
 
         /// <summary>
-        /// 
+        /// Append packet
         /// </summary>
         /// <param name="incoming"></param>
         public void Append(ReadOnlySpan<byte> incoming)
@@ -32,7 +32,7 @@ namespace pyWinSrv
         }
 
         /// <summary>
-        /// 
+        /// Dequeue packet
         /// </summary>
         /// <param name="packet"></param>
         /// <returns></returns>
