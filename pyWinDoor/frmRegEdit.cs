@@ -16,5 +16,15 @@ namespace pyWinDoor
         {
             InitializeComponent();
         }
+
+        void fnSetup()
+        {
+
+        }
+
+        private void frmRegEdit_Load(object sender, EventArgs e)
+        {
+            fnSetup();
+        }
     }
 }
