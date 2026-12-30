@@ -17,9 +17,14 @@ namespace pyWinDoor
             InitializeComponent();
         }
 
-        private void frmSetting_Load(object sender, EventArgs e)
+        void fnSetup()
         {
 
+        }
+
+        private void frmSetting_Load(object sender, EventArgs e)
+        {
+            fnSetup();
         }
     }
 }
