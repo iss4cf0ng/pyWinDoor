@@ -32,9 +32,11 @@
             // 
             // frmRegEdit
             // 
-            AutoScaleDimensions = new SizeF(9F, 19F);
+            AutoScaleDimensions = new SizeF(11F, 23F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(800, 450);
+            ClientSize = new Size(890, 460);
+            Font = new Font("Microsoft JhengHei UI", 10.8F, FontStyle.Regular, GraphicsUnit.Point, 136);
+            Margin = new Padding(4, 4, 4, 4);
             Name = "frmRegEdit";
             Text = "frmRegEdit";
             Load += frmRegEdit_Load;
